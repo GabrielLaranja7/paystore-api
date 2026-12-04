@@ -96,7 +96,7 @@ Rotas `/payments` exigem o header `x-api-key`. Formato único de erro: `{ "error
 
 ### Pré-requisito: credenciais do sandbox
 
-Crie uma conta no dashboard de testes da Pagsmile e gere seu `app_id` e `security_key`. **Não use** as credenciais públicas que aparecem na documentação.
+Se não for possível criar conta no dashboard de testes da Pagsmile, a documentação disponibiliza credenciais públicas de teste para o sandbox (veja a nota na página de pagamento com cartão); o projeto funciona com elas.
 
 ### Opção A: Docker Compose (recomendado)
 
@@ -175,6 +175,7 @@ Os testes cobrem: validação (valor, CPF/CNPJ, campos extras, JSON malformado),
   - Ajustes em partes da API REST (Node.js e TypeScript).
   - Integração com o PostgreSQL e estudo da persistência dos pagamentos.
   - Testes das rotas e validação das respostas da API.
+  - Testei na prática, via Swagger e Docker Compose, a criação de um pagamento Pix no sandbox da Pagsmile: a API retornou 201 com status `PROCESSING` e uma `payUrl`, e o checkout do sandbox abriu com o ID da transação correspondente. A confirmação final (`APPROVED`) após pagar a `payUrl` **ainda não foi testada manualmente** por mim; esse caminho é coberto apenas pelos testes automatizados.
   - Configuração e execução do projeto e ajustes na documentação.
 - **Revisão, validação e testes:** a suíte de testes passa (`npm test`); o fluxo foi exercitado contra um PostgreSQL real com um servidor simulando a Pagsmile (criação, idempotência, webhook repetido, gateway fora do ar); o contrato com a Pagsmile foi conferido na documentação oficial. Acompanhei as implementações com estudo e validação, buscando compreender o funcionamento de cada parte.
 
